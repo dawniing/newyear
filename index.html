@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Year Surprise 💌</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #8b0000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  background: #fff6dc;
+  width: 340px;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 8px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 20px;
+  background: #b00000;
+  color: white;
+  cursor: pointer;
+}
+
+.gifts img {
+  width: 80px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.bear {
+  width: 120px;
+}
+
+/* ENVELOPE */
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  margin: 20px auto;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #f3e5c7;
+  border-radius: 6px;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 70px;
+  background: #e6d3aa;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: transform 0.7s ease;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.letter {
+  position: absolute;
+  width: 90%;
+  background: #fff;
+  top: 25px;
+  left: 5%;
+  padding: 12px;
+  box-sizing: border-box;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.6s;
+}
+
+.envelope.open .flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.open .letter {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h2>GIFT FOR YOU 🎁</h2>
+  <p>Choose one</p>
+  <div class="gifts">
+    <img src="gift.png" onclick="goPage(2)">
+    <img src="gift.png" onclick="goPage(2)">
+    <img src="gift.png" onclick="goPage(2)">
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <h2>PLEASE ACCEPT THE GIFT 🥺</h2>
+  <img class="bear" src="bear_yes.png">
+  <br>
+  <button onclick="goPage(4)">YES</button>
+  <button onclick="goPage(3)">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="hidden">
+  <h2>WHY DID YOU CLICK NO 😠</h2>
+  <img class="bear" src="bear_no.png">
+  <br>
+  <button onclick="goPage(2)">TRY AGAIN</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="hidden">
+  <h2>You got a letter 💌</h2>
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="envelope-base"></div>
+    <div class="letter">
+      Happy New Year ✨<br>
+      As i start another year with you i wanna tell you how special you are to me.
+      This is the third time i am starting another new year with you THAT SOUNDS SO COOL NIGGA WTF IT'S ALREADY THE THIRD, well
+      time really goes very fast ig . bhot kuch badal gya hai jbse lekr ab tk and i am sure aage bhi badlega but i hope ki humare 
+      beech jyada kuch na badle, i never want to lose this spark between us. You ask me what's there to love in you(nigga wali
+      baatein krdete ho na) but i honestly don't know why do i love you. Maybe everything that you did for me at the start or is
+      it you idk but one thing ik fs is i love you the most in this world and aap kuch bhi krlo i can never hate you now infact it
+      is increasing by every going day. All i want is for you to be happy like always happy. You look/sound so cute in everything 
+      you do, if i knew how to write then apni sari poems aap pe likhti mai. agr meri drawing acchi hoti to aapko draw krti mai
+      despite knowing about that stupid curse coz i trust you. so i hope you'll never stop loving me and thannkyou so muchhhh mere
+      liye itna kuch krne ke liye and itni care krne ke liye. 
+      Happy New Year one again and i loveeeeee youuuuuuuu soooo muchhhhhhh😚💗🫶🏻✨
+    </div>
+  </div>
+
+  <p>Tap the envelope</p>
+</div>
+
+</div>
+
+<script>
+function goPage(n) {
+  document.querySelectorAll(".card > div")
+    .forEach(d => d.classList.add("hidden"));
+  document.getElementById("page" + n).classList.remove("hidden");
+}
+
+function openEnvelope() {
+  document.querySelector(".envelope").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>
